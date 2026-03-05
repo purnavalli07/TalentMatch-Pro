@@ -77,7 +77,8 @@ def extract_skills(text):
     found = []
 
     for skill in skills_db:
-        if skill in text:
+        pattern = r"\b" + re.escape(skill) + r"\b"
+        if re.search(pattern, text):
             found.append(skill)
 
     return found
@@ -140,9 +141,33 @@ if __name__ == "__main__":
 
     folder = "data/resumes"
 
+    print("\n======================================")
+    print("        TalentMatch Resume Parser     ")
+    print("======================================\n")
+
+    print(f"Scanning folder: {folder}\n")
+
     results = process_resumes(folder)
 
-    print("\nParsed Resume Data\n")
+    if not results:
+        print("No resumes found.\n")
 
     for r in results:
-        print(r)
+
+        print("--------------------------------------")
+        print(f"File   : {r['file']}")
+        print("--------------------------------------")
+
+        print(f"Email  : {r['email']}")
+        print(f"Phone  : {r['phone']}")
+
+        print("Skills :")
+        if r["skills"]:
+            for skill in r["skills"]:
+                print(f"  - {skill}")
+        else:
+            print("  None detected")
+
+        print("--------------------------------------\n")
+
+    print("Parsing completed.\n")
