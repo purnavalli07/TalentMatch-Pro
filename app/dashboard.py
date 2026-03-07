@@ -1,12 +1,21 @@
 import streamlit as st
+import sys
 
-st.title("TalentMatch Pro")
+sys.path.append("src")
 
-st.write("AI Resume Screening System")
+from ranking.rank_candidates import rank_resumes
 
-uploaded_file = st.file_uploader("Upload Resume")
+st.title("TalentMatch Pro - Resume Screening System")
 
-job_description = st.text_area("Enter Job Description")
+resume_folder = "data/resumes"
+job_file = "data/job_description.txt"
 
-if uploaded_file and job_description:
-    st.write("Processing...")
+if st.button("Run Candidate Ranking"):
+
+    ranked = rank_resumes(resume_folder, job_file)
+
+    st.subheader("Candidate Ranking")
+
+    for name, score in ranked:
+
+        st.write(f"{name} → {score:.2f}% match")
