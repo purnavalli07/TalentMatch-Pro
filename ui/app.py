@@ -31,7 +31,10 @@ html, body, [class*="css"] {
     color: #e8edf5;
 }
 .stApp { background-color: #0a0e1a; }
-h1, h2, h3 { font-family: 'Syne', sans-serif !important; }
+h1, h2, h3 {
+    font-family: 'Syne', sans-serif !important;
+    color: #ffffff !important;
+}
 .hero {
     background: linear-gradient(135deg, #0d1b2e 0%, #0a0e1a 100%);
     border: 1px solid #1e2d45; border-radius: 20px;
@@ -42,8 +45,12 @@ h1, h2, h3 { font-family: 'Syne', sans-serif !important; }
     color: #00d4ff; margin-bottom: 12px;
 }
 .hero-title {
-    font-family: 'Syne', sans-serif; font-size: 48px;
-    font-weight: 800; line-height: 1.1; margin-bottom: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: #ffffff;
 }
 .hero-title span { color: #00d4ff; }
 .hero-sub { color: #6b7fa3; font-size: 16px; }
